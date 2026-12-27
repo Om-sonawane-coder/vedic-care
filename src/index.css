@@ -1,0 +1,105 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Playfair Display", Georgia, "Times New Roman", serif;
+
+  --color-forest: #1f3d2b;
+  --color-sage: #a8b89b;
+  --color-sage-soft: #eef1ea;
+  --color-ivory: #f8f5ee;
+  --color-cream: #fcfaf6;
+  --color-sand: #e5d8c5;
+  --color-sand-soft: #efe6d7;
+  --color-gold: #c6a66a;
+  --color-olive: #4e604b;
+  --color-charcoal: #292929;
+  --color-muted: #5c635c;
+  --color-border: #dfd8ca;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #fcfaf6;
+    color: #292929;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: #fcfaf6;
+    color: #292929;
+    min-height: 100vh;
+    margin: 0;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-serif);
+    color: #1f3d2b;
+  }
+
+  button, a {
+    cursor: pointer;
+  }
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-sans);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #4e604b;
+}
+
+.btn-forest {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background-color: #1f3d2b;
+  color: #f8f5ee;
+  border: 1px solid #1f3d2b;
+  border-radius: 2px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  padding: 0.75rem 1.5rem;
+  transition: background-color 200ms ease, color 200ms ease, border-color 200ms ease;
+}
+
+.btn-forest:hover:not(:disabled) {
+  background-color: #2b5039;
+  border-color: #2b5039;
+}
+
+.btn-forest:disabled {
+  background-color: #e5d8c5;
+  border-color: #e5d8c5;
+  color: #6b675e;
+  cursor: not-allowed;
+}
+
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background-color: transparent;
+  color: #1f3d2b;
+  border: 1px solid #1f3d2b;
+  border-radius: 2px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  padding: 0.75rem 1.5rem;
+  transition: background-color 200ms ease, color 200ms ease;
+}
+
+.btn-outline:hover {
+  background-color: #1f3d2b;
+  color: #f8f5ee;
+}
