@@ -19,10 +19,16 @@ export function Modals() {
 
   const [query, setQuery] = useState('');
 
+  const closeSearch = () => {
+    setSearchOpen(false);
+    setQuery('');
+  };
+
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         setSearchOpen(false);
+        setQuery('');
         setAccountOpen(false);
         setInfoModal(null);
       }
@@ -58,7 +64,7 @@ export function Modals() {
           role="dialog"
           aria-modal="true"
           aria-label="Search Vedic Care"
-          onClick={() => setSearchOpen(false)}
+          onClick={closeSearch}
         >
           <div
             className="bg-[#fcfaf6] border border-[#dfd8ca] w-full max-w-2xl shadow-lg"
@@ -70,7 +76,7 @@ export function Modals() {
               </h2>
               <button
                 type="button"
-                onClick={() => setSearchOpen(false)}
+                onClick={closeSearch}
                 aria-label="Close search"
                 className="p-1.5 text-[#5c635c] hover:text-[#1f3d2b]"
               >
